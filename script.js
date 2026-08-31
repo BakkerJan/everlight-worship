@@ -14,6 +14,14 @@
   opScroll();
   window.addEventListener('scroll', opScroll, { passive: true });
 
+  /* Scrollen vastzetten achter een open menu of lightbox. Het slot moet ook
+     op <html>: dat is het element dat scrollt, alleen body volstaat niet. */
+  var zetSlot = function (aan) {
+    var waarde = aan ? 'hidden' : '';
+    document.documentElement.style.overflow = waarde;
+    document.body.style.overflow = waarde;
+  };
+
   /* ── Mobiel menu ────────────────────────────────────────── */
   var knop = document.querySelector('.nav-toggle');
   var nav = document.getElementById('hoofdnav');
@@ -23,7 +31,7 @@
     knop.classList.toggle('is-open', open);
     knop.setAttribute('aria-expanded', String(open));
     knop.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
-    document.body.style.overflow = open ? 'hidden' : '';
+    zetSlot(open);
   };
 
   knop.addEventListener('click', function () {
@@ -73,14 +81,14 @@
     laatsteFocus = document.activeElement;
     toon(i);
     box.hidden = false;
-    document.body.style.overflow = 'hidden';
+    zetSlot(true);
     sluitKnop.focus();
   };
 
   var sluit = function () {
     box.hidden = true;
     boxImg.removeAttribute('src');
-    document.body.style.overflow = '';
+    zetSlot(false);
     if (laatsteFocus) laatsteFocus.focus();
   };
 

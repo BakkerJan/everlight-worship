@@ -36,8 +36,13 @@ body {
   font-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  /* clip in plaats van hidden: hidden maakt van body een scroll-container,
+     en dan werkt het scrollen naar een anker (#over, #beeld) niet meer */
+  overflow-x: clip;
 }
+
+/* de vaste header is ~77px hoog; koppen mogen daar niet onder verdwijnen */
+main > section[id] { scroll-margin-top: 5.5rem; }
 
 img { display: block; max-width: 100%; height: auto; }
 
@@ -87,14 +92,26 @@ a { color: inherit; }
   display: flex; align-items: center; justify-content: space-between;
   gap: 1rem;
   padding: 1.15rem var(--marge);
-  transition: background .4s ease, padding .4s ease, backdrop-filter .4s ease;
+  transition: padding .4s ease;
 }
-.site-header.is-vast {
+
+/* Het matglas zit op een laag áchter de header, niet op de header zelf.
+   backdrop-filter maakt van een element het referentiekader voor alles wat
+   position:fixed is — stond het op de header, dan kromp het schermvullende
+   mobiele menu tot de hoogte van de headerbalk zodra je ging scrollen. */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: rgba(18, 17, 16, .88);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--lijn);
-  padding-block: .7rem;
+  opacity: 0;
+  transition: opacity .4s ease;
 }
+.site-header.is-vast::before { opacity: 1; }
+.site-header.is-vast { padding-block: .7rem; }
 
 .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
 .brand__mark { width: auto; height: 1.9rem; }
@@ -290,10 +307,10 @@ a { color: inherit; }
 }
 
 .over__foto { margin: 0; position: relative; }
+/* geen vaste verhouding: de foto is hier helemaal te zien, niets bijgesneden */
 .over__foto img {
   width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
+  height: auto;
   border-radius: 3px;
 }
 .over__foto::after {
@@ -475,7 +492,6 @@ a { color: inherit; }
 @media (max-width: 860px) {
   .over { grid-template-columns: 1fr; }
   .over__foto { order: -1; }
-  .over__foto img { aspect-ratio: 4 / 3; }
   .band { grid-template-columns: 1fr 1fr; }
 }
 
@@ -503,4 +519,7 @@ a { color: inherit; }
 
   .facts li { grid-template-columns: 1fr; gap: .15rem; }
   .lightbox__nav { width: 2.5rem; height: 2.5rem; }
+
+  /* twee naast elkaar, anders is de galerij op mobiel eindeloos scrollen */
+  .grid { grid-template-columns: 1fr 1fr; }
 }
