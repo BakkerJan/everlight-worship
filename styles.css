@@ -397,10 +397,10 @@ a { color: inherit; }
 }
 .kaart__waarde {
   font-family: var(--kop);
-  font-size: clamp(.9rem, 2.2vw, 1.02rem);
+  font-size: clamp(.85rem, 2vw, 1.02rem);
   font-weight: 400;
   color: var(--room);
-  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 /* ── Footer ──────────────────────────────────────────────── */
@@ -508,11 +508,18 @@ a { color: inherit; }
   .nav.is-open { opacity: 1; visibility: visible; }
   .nav a { font-size: 1.1rem; letter-spacing: .22em; color: var(--room); }
 
-  .nav-toggle { position: relative; z-index: 110; }
+  /* logo en knop blijven boven het open menu staan */
+  .brand, .nav-toggle { position: relative; z-index: 110; }
   .nav-toggle.is-open span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
   .nav-toggle.is-open span:nth-child(2) { opacity: 0; }
   .nav-toggle.is-open span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
 
   .facts li { grid-template-columns: 1fr; gap: .15rem; }
   .lightbox__nav { width: 2.5rem; height: 2.5rem; }
+}
+
+@media (max-width: 420px) {
+  /* de tagline moet op één regel passen */
+  .hero__tagline { font-size: .64rem; letter-spacing: .2em; }
+  .hero__tagline i { padding: 0 .25em; }
 }
