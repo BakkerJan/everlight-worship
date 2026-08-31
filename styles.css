@@ -199,20 +199,7 @@ a { color: inherit; }
   color: var(--room-zacht);
 }
 
-.hero__tagline {
-  font-family: var(--kop);
-  font-size: clamp(.7rem, 2.4vw, .82rem);
-  font-weight: 400;
-  letter-spacing: .34em;
-  text-transform: uppercase;
-  color: var(--room-stil);
-  margin: 2rem 0 2.75rem;
-}
-.hero__tagline i {
-  font-style: normal;
-  color: var(--vlam-diep);
-  padding: 0 .35em;
-}
+.hero__inner .btn { margin-top: clamp(2.5rem, 6vw, 3.5rem); }
 
 .btn {
   display: inline-block;
@@ -516,10 +503,4 @@ a { color: inherit; }
 
   .facts li { grid-template-columns: 1fr; gap: .15rem; }
   .lightbox__nav { width: 2.5rem; height: 2.5rem; }
-}
-
-@media (max-width: 420px) {
-  /* de tagline moet op één regel passen */
-  .hero__tagline { font-size: .64rem; letter-spacing: .2em; }
-  .hero__tagline i { padding: 0 .25em; }
 }
