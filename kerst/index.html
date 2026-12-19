@@ -251,7 +251,7 @@ function sitCycle(wait){const c=camels[2];
 const sitter=document.getElementById('sitter');
 document.getElementById('tree').style.top=(groundY(105)-182)+'px';sitter.style.top=(groundY(146)-53)+'px';
 function camp(){const boy=camels[9];boy.classList.toggle('poke',cur===0);camels[2].classList.toggle('hid',cur===0);sitter.classList.toggle('on',cur===0);if(cur!==0||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- stroll(camels[1],850,930,5000);sitCycle(24000);stroll(camels[7],716,744,20000);campGag(16000);}
+ stroll(camels[1],850,930,5000);stroll(camels[7],716,744,20000);campGag(16000);}
 function lostSheep(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  const id=cur, walkers=camels.filter(c=>!c.classList.contains('king')), sheep=walkers.filter(c=>c.getAttribute('viewBox').endsWith(' 58')), boy=walkers[walkers.length-1];
  const sh=sheep[sheep.length-1-(gagN++%3)], lead=690+Math.min(1,cur/(S.length-2))*(1200-690), bx=lead-(+boy.dataset.dx), sx=lead-(+sh.dataset.dx), far=Math.max(268,bx-230);
