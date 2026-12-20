@@ -34,6 +34,7 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:Arial,Helvetic
 #count{position:absolute;left:0;top:668px;width:1920px;text-align:center;color:#F3ECDD;opacity:0;transition:opacity 2.5s ease;pointer-events:none}
 #count small{display:block;font-size:34px;letter-spacing:.04em;opacity:.8}
 #count b{display:block;font-size:92px;font-weight:bold;font-variant-numeric:tabular-nums;line-height:1.15;text-shadow:0 0 24px rgba(246,181,110,.35)}
+#count b i{font-style:normal;font-weight:normal;font-size:34px;margin-left:14px;opacity:.8;text-shadow:none}
 .Opening #count.on{opacity:1}
 /* ---- opening slide: campfire, tree, sitting shepherd ---- */
 #tree{position:absolute;left:30px;top:812px;width:150px;height:188px;opacity:0;transition:opacity 1.6s ease}
@@ -313,7 +314,7 @@ let START=new Date(2026,11,20,20,0,0).getTime();
 function setStart(t){START=new Date(t).getTime();tick();}
 const countEl=document.getElementById('count');
 function tick(){const left=Math.ceil((START-Date.now())/1000),small=countEl.firstChild,b=countEl.lastChild;
- if(left>0&&left<=600){small.textContent='We beginnen over';b.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');countEl.classList.add('on');}
+ if(left>0&&left<=600){small.textContent='We beginnen over';b.innerHTML=left>=60?Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+'<i>minuten</i>':left+'<i>'+(left===1?'seconde':'seconden')+'</i>';countEl.classList.add('on');}
  else if(left<=0&&left>-90){small.textContent='';b.textContent='We gaan beginnen';countEl.classList.add('on');}
  else countEl.classList.remove('on');}
 setInterval(tick,250);tick();
